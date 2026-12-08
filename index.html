@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nostra</title>
+    <link rel="icon" href="assets/Nostra icon.webp" />
+    <link rel="stylesheet" href="css/Siva.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Open Sidebar Button -->
+    <button class="open-btn" onclick="toggleSidebar()">☰</button>
+
+    <!-- Sidebar Content -->
+    <div class="sidebar" id="sidebar">
+      <span class="close-btn" onclick="toggleSidebar()">×</span>
+      <a href="index.html" target="_blank">Home</a>
+      <a href="index1.html" target="_blank">Collection</a>
+      <a href="index4.html" target="_blank">About Us</a>
+      <a href="index2.html" target="_blank">Contact Us</a>
+      <a href="index3.html" target="_blank">Login</a>
+      <a href="#" class="toggle-btn" onclick="toggleTheme()">🌙 Dark Mode</a>
+      <h1 class="h1">Nostra</h1>
+    </div>
+
+    <!-- Page Heading -->
+
+    <!line2>
+    <!-- 👕 Home Page Content -->
+    <div class="heading"><h1 class="h1">Nostra</h1></div>
+
+    <!-- Line 2 -->
+    <nav class="Header">
+      <img src="assets/nostra front.webp" class="image2" />
+      <h2 class="h2">Level up Your Style</h2>
+      <p class="p">With Our Stunning Collections.</p>
+      <button class="button" onclick="window.open('index1.html','_blank')">
+        Shop Now
+      </button>
+    </nav>
+    <div class="imagebox"><img class="image" src="assets/Heading img.jpg" /></div>
+
+    <!-- Line 3 -->
+    <h2 class="one">We Provide the Best</h2>
+    <h2 class="one">Customer Experience</h2>
+    <p class="two">
+      || We Ensure That our Customers Have the Best Shopping Experience
+    </p>
+
+    <div class="box1">
+      <h2>🙂</h2>
+      <h3>Satisfaction Guarantee</h3>
+      <p>
+        Compared to others, we have more customer feedback and satisfaction.
+      </p>
+    </div>
+
+    <div class="box2">
+      <h2>🆕</h2>
+      <h3>New Arrivals Everyday</h3>
+      <p>We continuously import new items for our customers.</p>
+    </div>
+
+    <div class="box3">
+      <h2>🚚</h2>
+      <h3>Fast & Free Shipping</h3>
+      <p>
+        We offer one of the fastest and free delivery services for our
+        customers.
+      </p>
+    </div>
+
+    <!-- Line 4 -->
+    <div class="end">
+      <center>
+        <h2>Join our Newsletter</h2>
+        <p>
+          Sign up for our email newsletter to get exclusive discounts, updates,
+          and more
+        </p>
+        <form id="newsletter-form">
+          <input type="email" name="email" maxlength="320" autocomplete="email" placeholder="Your email address" required />
+          <button class="button2" type="submit">Subscribe</button>
+        </form>
+      </center>
+    </div>
+
+    <div class="finish">
+      <nav class="finish2">
+        <h1>Nostra</h1>
+        <p>
+          Nostra is an online shopping platform to shop all the products that
+          are avaliable in internet.
+        </p>
+        <h2>🅾ⓕ𝕏</h2>
+        <h3 onclick="window.open('index.html')">@2025 Nostra.com</h3>
+      </nav>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+      function toggleSidebar() {
+        const sidebar = document.getElementById("sidebar");
+
+        sidebar.classList.toggle("active");
+      }
+
+      function toggleTheme() {
+        document.body.classList.toggle("dark-theme");
+      }
+    </script>
+  </body>
+</html>

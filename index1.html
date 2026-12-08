@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nostra - Collections</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #fff;
+      }
+
+      header {
+        background: white;
+        padding: 20px 40px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      nav a {
+        margin: 0 15px;
+        text-decoration: none;
+        color: black;
+        font-weight: bold;
+      }
+
+      h2 {
+        margin: 30px 0 10px 40px;
+      }
+
+      /* ✅ Fixed Heading Nav */
+      .Heading {
+        background-color: whitesmoke;
+        color: black;
+        height: 50px;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: rgba(0, 0, 0, 0.07) 0px 1px 2px,
+          rgba(0, 0, 0, 0.07) 0px 2px 4px, rgba(0, 0, 0, 0.07) 0px 4px 8px;
+      }
+
+      .h1 {
+        margin-left: 20px;
+      }
+
+      .Heading2 {
+        display: inline;
+        margin-right: 25px;
+        color: black;
+      }
+
+      .Heading2:hover {
+        cursor: pointer;
+        color: coral;
+      }
+
+      h2 {
+        margin: 30px 0 10px 40px;
+      }
+
+      /* ✅ Search Box */
+      .search-wrapper {
+        display: flex;
+        justify-content: center;
+        margin: 30px 0;
+      }
+      .search-container {
+        display: flex;
+        align-items: center;
+        background: white;
+        border: 2px solid #ccc;
+        border-radius: 50px;
+        padding: 5px;
+        width: 900px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      }
+      .search-container input {
+        flex: 1;
+        border: none;
+        outline: none;
+        padding: 10px 15px;
+        font-size: 16px;
+        border-radius: 50px;
+      }
+      .mic-btn {
+        background: none;
+        border: none;
+        font-size: 18px;
+        color: #555;
+        cursor: pointer;
+        padding: 8px;
+        margin-right: 5px;
+        border-radius: 50%;
+        transition: background 0.3s ease;
+      }
+      .mic-btn:hover {
+        background: rgba(0, 0, 0, 0.05);
+        color: navy;
+      }
+      .search-btn {
+        background: orange;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+      .search-btn:hover {
+        background: darkorange;
+      }
+
+      /* ✅ Product Grid */
+      .product-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+        padding: 20px;
+      }
+      .product-card {
+        background: #2c003e;
+        width: 180px;
+        border-radius: 10px;
+        overflow: hidden;
+        color: white;
+        text-align: center;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        margin-top: 20px;
+      }
+      .product-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+      }
+      img:hover {
+        cursor: pointer;
+      }
+      .product-card p {
+        margin: 10px 0;
+        font-size: 16px;
+      }
+      .product-card button {
+        background: dodgerblue;
+        color: white;
+        padding: 8px 16px;
+        border: none;
+        border-radius: 5px;
+        margin-bottom: 15px;
+        cursor: pointer;
+      }
+      .product-card button:hover {
+        background: coral;
+      }
+
+      @media (max-width: 600px) {
+        .search-container {
+          width: 90%;
+        }
+        .product-card {
+          width: 45%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ✅ Heading -->
+    <nav class="Heading">
+      <h1 class="h1">Nostra</h1>
+      <div class="Heading1">
+        <p class="Heading2"><a href="index.html">Home</a></p>
+        <p class="Heading2"><a href="index1.html">Collection</a></p>
+        <p class="Heading2"><a href="index2.html">Contact Us</a></p>
+        <p class="Heading2"><a href="index4.html">About</a></p>
+        <p class="Heading2"><a href="index3.html">Login</a></p>
+      </div>
+    </nav>
+
+    <h2>New Arrivals</h2>
+
+    <!-- ✅ Search Bar -->
+    <div class="search-wrapper">
+      <div class="search-container">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search for Products, Brands and more"
+        />
+        <button class="mic-btn" onclick="startVoiceSearch()">
+          <i class="fa-solid fa-microphone"></i>
+        </button>
+        <button class="search-btn" onclick="filterProducts()">Search</button>
+      </div>
+    </div>
+
+    <!-- ✅ Product Grid (24 items) -->
+
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="assets/Vivo.webp" />
+        <p>Mobile</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/vivo-t2x-5g-marine-blue-128-gb/p/itmcb8f0f6a85d5d?pid=MOBGZBFU4HBKKFSN&lid=LSTMOBGZBFU4HBKKFSNXXMXTS&marketplace=FLIPKART&q=vivot2x+5g&store=tyy%2F4io&srno=s_1_5&otracker=AS_QueryStore_OrganicAutoSuggest_1_7_na_na_na&otracker1=AS_QueryStore_OrganicAutoSuggest_1_7_na_na_na&fm=organic&iid=e804fb13-c976-4ec5-afa5-f3e496b7ada1.MOBGZBFU4HBKKFSN.SEARCH&ppt=hp&ppn=homepage&ssid=e0ea3487vk0000001753648521156&qH=2d58fca623a4a55f','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+
+      <div class="product-card">
+        <img src="assets/Airpots 192.webp" />
+        <p>Airpots</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/boat-airdopes-191g-w-dual-drivers-30-hrs-playback-quad-mics-enx-tech-beast-mode-bluetooth/p/itmf02b3e448a583?pid=ACCGBN34BHVZYBMJ&lid=LSTACCGBN34BHVZYBMJVYR5JO&marketplace=FLIPKART&q=+boat+airpots+192+red&store=0pm%2Ffcn%2F821&srno=s_1_1&otracker=search&otracker1=search&fm=Search&iid=94756838-aba0-4cf8-bc9b-35f321c2d85e.ACCGBN34BHVZYBMJ.SEARCH&ppt=sp&ppn=sp&ssid=9ewgf5nmbk0000001753648840314&qH=7d989ee79a4c108d','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+
+      <div class="product-card">
+        <img src="assets/Blue Glasss.webp" />
+        <p>Blue-cart</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/lenskart-air-full-rim-rectangle-frame/p/itm1f0c1bcc66c1b?pid=FRAGDBY5HKZVZTYK&lid=LSTFRAGDBY5HKZVZTYKM03HEL&marketplace=FLIPKART&q=blue+cart+glass+&store=u73&srno=s_1_2&otracker=search&otracker1=search&fm=Search&iid=en_zjBr9Ud_-tTlkIsNLdb54beQdaG-h4Rw_KK76movC5kCTu3YQH3DFNTr8wZuVHkTMpzxB-96SGk73b1CBB1AAA%3D%3D&ppt=sp&ppn=sp&ssid=3cdvpkv52o0000001753648901317&qH=c6adb85fc9f7468b','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+
+      <div class="product-card">
+        <img src="assets/Laptop table.jpg" />
+        <p>Work-Table</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/kaizone-multipurpose-foldable-cup-holder-study-bed-wood-portable-laptop-table/p/itmca9eab04209cc?pid=PLLG46VG93Y5KFCQ&lid=LSTPLLG46VG93Y5KFCQXZWZFK&marketplace=FLIPKART&q=laaptop+table+&store=wwe%2Fki7%2Fd4s&spotlightTagId=default_BestsellerId_wwe%2Fki7%2Fd4s&srno=s_1_7&otracker=search&otracker1=search&fm=Search&iid=e476427e-37b8-4501-8371-3b10efdf0c50.PLLG46VG93Y5KFCQ.SEARCH&ppt=sp&ppn=sp&ssid=oo00qeu5hc0000001753648938542&qH=3e5291a8712e0144','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+
+      <div class="product-card">
+        <img src="assets/Table fan.webp" />
+        <p>Table-Fan</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/usha-mist-air-flo-400-mm-3-blade-table-fan/p/itm0d736da832582?pid=FANGCGYSQKVPDTMY&lid=LSTFANGCGYSQKVPDTMYWTTXJX&marketplace=FLIPKART&q=uhsa+taable+fan&store=j9e%2Fabm%2Flbz&spotlightTagId=default_BestsellerId_j9e%2Fabm%2Flbz&srno=s_1_1&otracker=search&otracker1=search&fm=Search&iid=c562d697-840f-4afd-9764-8a73a2ca120b.FANGCGYSQKVPDTMY.SEARCH&ppt=sp&ppn=sp&ssid=4shnyxdvc00000001753648965221&qH=fd6ff8424c7a794f','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+
+      <div class="product-card">
+        <img src="assets/Fridge.jpg" />
+        <p>Refridgerator</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/whirlpool-184-l-direct-cool-single-door-2-star-refrigerator/p/itm0873838e8e95a?pid=RFRGHRHHRBAU7T46&lid=LSTRFRGHRHHRBAU7T46MPC568&marketplace=FLIPKART&q=whirlpool+Refridgerator&store=j9e%2Fabm%2Fhzg&srno=s_1_14&otracker=search&otracker1=search&fm=Search&iid=64e97f2e-c597-41bf-ba3a-832095150049.RFRGHRHHRBAU7T46.SEARCH&ppt=sp&ppn=sp&ssid=g9dinbssy80000001753649003791&qH=429a8cb5bb6cf2f2','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+
+      <div class="product-card">
+        <img src="assets/bag img.jpg" />
+        <p>Bag</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/ditya-crafts-brown-paper-bag-1kg-cake-gift-food-grocery-pack-15-bags-size-13x9x10-inches-multipurpose/p/itmc480b1240aceb?pid=BAGG88V6ASKCYX3U&lid=LSTBAGG88V6ASKCYX3UWKIRII&marketplace=FLIPKART&q=nostra+kattapai+bag&store=reh&srno=s_1_9&otracker=search&otracker1=search&fm=Search&iid=f199550e-def0-4ba8-ad6d-8c5c581d90e8.BAGG88V6ASKCYX3U.SEARCH&ppt=sp&ppn=sp&qH=d58234d5e2650134','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+
+      <div class="product-card">
+        <img src="assets/shirt img.webp" />
+        <p>Shirt</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/surhi-men-checkered-casual-grey-shirt/p/itm19fb8bf15b04c?pid=SHTGN5ASEHMCJQE9&lid=LSTSHTGN5ASEHMCJQE9KEKSGN&marketplace=FLIPKART&q=shirt+for+men&store=clo%2Fash%2Faxc%2Fmmk&spotlightTagId=default_BestsellerId_clo%2Fash%2Faxc%2Fmmk&srno=s_1_3&otracker=search&otracker1=search&fm=Search&iid=8254b6a8-0eb8-434d-a4cf-7a7659d7f814.SHTGN5ASEHMCJQE9.SEARCH&ppt=sp&ppn=sp&ssid=djwa35t49s0000001753646214378&qH=de143d3eef984698','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+
+      <div class="product-card">
+        <img src="assets/t-shirt img.webp" />
+        <p>T-Shirt</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/jockey-solid-women-round-neck-red-t-shirt/p/itmb652eca95466f?pid=TSHGCRYCQG2YEPZG&lid=LSTTSHGCRYCQG2YEPZGSHFSGB&marketplace=FLIPKART&q=t-shirt+for+women&store=clo%2Fash%2Fank%2Floi&srno=s_1_1&otracker=search&otracker1=search&fm=Search&iid=en_4CmCHK9_cLlQ6Drb5DlQ8kCfZEfkLJKwD4hZDmQdADZODCQ_ORuLmRt7JIO8cTb8soWeyWLrfnqJliqpl8Y-6PUFjCTyOHoHZs-Z5_PS_w0%3D&ppt=sp&ppn=sp&ssid=ikwdoc8zf40000001753646254723&qH=ae4b876aa492aa26','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+
+      <div class="product-card">
+        <img src="assets/watch img.jpg" />
+        <p>Watch</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/veu-t800-ultra-smart-watch-no-sim-card-opetion-smartwatch/p/itm7a5a57805cf6c?pid=SMWH8YJ6PZFBQQH9&lid=LSTSMWH8YJ6PZFBQQH9QDYXXY&marketplace=FLIPKART&q=smrt+watch&store=ajy%2Fbuh&srno=s_1_3&otracker=search&otracker1=search&fm=Search&iid=e326592c-c467-4d90-8eff-9d7c00ee1cee.SMWH8YJ6PZFBQQH9.SEARCH&ppt=sp&ppn=sp&ssid=sk36o0slr40000001753646306501&qH=a6563e538002e069','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+      <div class="product-card">
+        <img src="assets/Laptop img.jpg" />
+        <p>Laptop</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/hp-omnibook-7-aero-previously-pavilion-aero-amd-ryzen-ai-octa-core-350-16-gb-512-gb-ssd-windows-11-home-13-bg1456au-thin-light-laptop/p/itm0e77f01f6fad1?pid=COMHA9GUWFFBZZFG&lid=LSTCOMHA9GUWFFBZZFGODZ5O7&marketplace=FLIPKART&q=hp+laptop&store=6bo%2Fb5g&srno=s_1_1&otracker=search&otracker1=search&fm=Search&iid=en_ocR5pFcr5VE8SWGxCngUwptrByWsw8VRdOLDF4Guf6QN1TUwEEBPeWXKqx1rvdKk6Al1FBB0QA_5TDxF0YkspPUFjCTyOHoHZs-Z5_PS_w0%3D&ppt=sp&ppn=sp&ssid=o3h5i6piao0000001753646339951&qH=9d1edd3d0f6d1b3c','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+      <div class="product-card">
+        <img src="assets/cup img.webp" />
+        <p>Cup</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/pashupatastra-trust-me-i-m-engineer-ceramic-white-coffee-birthday-gift-engineers-gifts-idea-printed-coffee-mug/p/itm41d905b2e40d9?pid=MUGFUVXHZAH6HRV5&lid=LSTMUGFUVXHZAH6HRV5PCJEAE&marketplace=FLIPKART&q=cup+for+coffeee&store=upp%2Fi7t&srno=s_1_13&otracker=search&otracker1=search&fm=Search&iid=dfa41f52-3755-437f-83af-af5295d71254.MUGFUVXHZAH6HRV5.SEARCH&ppt=sp&ppn=sp&ssid=1645yuuhu80000001753646367890&qH=cbb24d14934d542e','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+      <div class="product-card">
+        <img src="assets/Dinning table.webp" />
+        <p>Dinning Table</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/indian-armar-engineered-wood-2-seater-dining-table/p/itm3a942e80e4c4a?pid=DNTGWFYGPRC9EQYV&lid=LSTDNTGWFYGPRC9EQYVAIFYP0&marketplace=FLIPKART&q=dinning+table&store=wwe%2Fur9&srno=s_1_1&otracker=search&otracker1=search&fm=Search&iid=en_fKx_WlRa56daxovNh8OhSQenaRZJHAATlbVphfYXzbGcFKmcf5ua9UJqVfsAGNMSG-9seCRYju5_gEbg8lDt6A%3D%3D&ppt=sp&ppn=sp&ssid=60cwr044og0000001753646421268&qH=19703146eb32595e','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+      <div class="product-card">
+        <img src="assets/Bat.webp" />
+        <p>Bat</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/ceat-speed-master-poplar-willow-cricket-bat-11-13-yrs/p/itmfgacasuzg2ker?pid=BATFGFBFJRFYN9VW&lid=LSTBATFGFBFJRFYN9VW1VYIZE&marketplace=FLIPKART&q=ceat+bat+&store=abc%2F5lf%2Fp8v&srno=s_1_2&otracker=search&otracker1=search&fm=organic&iid=bf95dff9-a3f9-436c-8a8f-3fdbfa8fee1c.BATFGFBFJRFYN9VW.SEARCH&ppt=hp&ppn=homepage&ssid=wrr0f5cfnk0000001753645591909&qH=6594b68700e1fad7','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+      <div class="product-card">
+        <img src="assets/Ball.webp" />
+        <p>Ball</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/reebok-match-cricket-leather-ball/p/itm8259d30fe1dd1?pid=BALGZHSYWF4EF3EW&lid=LSTBALGZHSYWF4EF3EWNKH9U2&marketplace=FLIPKART&q=duke++ball&store=abc%2F5lf%2Fyjg&srno=s_1_1&otracker=search&otracker1=search&fm=Search&iid=en_nScP15xCdSf2yc0hZtv3q5eDNTFeHtzNhlqyM4u0Fv-wAhhPUvjgiSzjbAf6lpQMPUblM73-47ZZTVS6SKaJ2Q%3D%3D&ppt=sp&ppn=sp&ssid=x1ia05y1qo0000001753646557815&qH=8f415f7b02ee8c88','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+      <div class="product-card">
+        <img src="assets/Crocks.webp" />
+        <p>Crocs</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/crocs-baya-men-clogs/p/itmf9zd2yemyf7kv?pid=SNDENG9A8RUNTEAC&lid=LSTSNDENG9A8RUNTEACDTBE2L&marketplace=FLIPKART&q=crocs&store=osp&srno=s_1_25&otracker=search&otracker1=search&fm=Search&iid=979ef209-d446-47e9-9410-44ae043f5e76.SNDENG9A8RUNTEAC.SEARCH&ppt=sp&ppn=sp&ssid=ug7gtn5lf40000001753646891892&qH=288311fdda8a29ae','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+      <div class="product-card">
+        <img src="assets/Bag2.jpg" />
+        <p>Nostra-Bag</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/vrprime-lunch-bag-office-women-tiffin-insulated-handbag-box-school-waterproof/p/itmd45902150f900?pid=BAGHBYKDTQYMTKDF&lid=LSTBAGHBYKDTQYMTKDFE61Q7T&marketplace=FLIPKART&q=summa+nostra+name+bag&store=reh&srno=s_1_1&otracker=search&otracker1=search&fm=Search&iid=en_XnwgAP8wtiEJ9yObHGG9SNbZJq9TcGF8fn9ZfMU2c-218nriCQd-spCW0qL2Un8jkY7HCI6hjl3bLQM_dq2umw%3D%3D&ppt=sp&ppn=sp&ssid=hwxhwr7lq80000001753646587614&qH=2815a9947667deb8','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+      <div class="product-card">
+        <img src="assets/Powerbank.webp" />
+        <p>Power-Bank</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/ambrane-10000-mah-12-w-compact-pocket-size-power-bank/p/itmfgysrrxhrggnv?pid=PWBFGYHFCUTJGUQD&lid=LSTPWBFGYHFCUTJGUQDFUFEZV&marketplace=FLIPKART&q=power+bank&store=tyy%2F4mr%2Ffu6&srno=s_1_5&otracker=search&otracker1=search&fm=Search&iid=6dc5b538-4acd-4488-ae9a-6ab986bd4f46.PWBFGYHFCUTJGUQD.SEARCH&ppt=sp&ppn=sp&ssid=ix1trsdvj40000001753646628996&qH=93838e3a65b51e46','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+      <div class="product-card">
+        <img src="assets/Shirt2.jpg" />
+        <p>Shirt</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/u-s-polo-assn-men-solid-casual-black-shirt/p/itmd3b82793aafda?pid=SHTGYJGTF8F6F9XJ&lid=LSTSHTGYJGTF8F6F9XJFJC0AJ&marketplace=FLIPKART&q=preminum+shirt+for+mrn&store=clo%2Fash%2Faxc%2Fmmk&srno=s_1_2&otracker=search&otracker1=search&fm=Search&iid=en_UMwnm95CiOtZuMNgweILoXL2ov0JUGyma295GK_2c7_wIKF6yGvlTt37hBmCAX6AknXviOycZZFit0mmjOCrJfUFjCTyOHoHZs-Z5_PS_w0%3D&ppt=sp&ppn=sp&ssid=66qy4ap04g0000001753646660345&qH=a92dbda73a42ae8c','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+      <div class="product-card">
+        <img src="assets/shoe.jpg" />
+        <p>Shoe</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/nike-lebron-witness-8-ep-basketball-shoes-men/p/itm7620a8e8c889e?pid=SHOH2HVUYXVKDR3M&lid=LSTSHOH2HVUYXVKDR3MBIZQF2&marketplace=FLIPKART&q=nike+shoee+red&store=osp&srno=s_1_1&otracker=search&otracker1=search&fm=Search&iid=2f2b46e2-c8e3-4a41-825b-f1600aeb055f.SHOH2HVUYXVKDR3M.SEARCH&ppt=sp&ppn=sp&ssid=3o6vougk000000001753646706282&qH=31fc5a48aea11c3f','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+      <div class="product-card">
+        <img src="assets/t-shirt2.jpg" />
+        <p>T-Shirt</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/technosport-solid-men-round-neck-black-t-shirt/p/itm3151e250fc008?pid=TSHGNBPYVFTCFNQX&lid=LSTTSHGNBPYVFTCFNQXDBUXNF&marketplace=FLIPKART&q=+t+shirt+for+man&store=clo%2Fash%2Fank%2Fedy&srno=s_1_4&otracker=search&otracker1=search&fm=Search&iid=4b353f7a-0eda-4f6d-abac-b671c5c322a3.TSHGNBPYVFTCFNQX.SEARCH&ppt=sp&ppn=sp&ssid=rd2p7wei800000001753646733869&qH=2a6aefc73dfc3338','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+      <div class="product-card">
+        <img src="assets/Tblet.webp" />
+        <p>Tablet</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/samsung-galaxy-tab-a9-8-gb-ram-128-rom-11-0-inch-wi-fi-5g-tablet-silver/p/itm82a376efdd2d2?pid=TABGTF4GNVTZTZPM&lid=LSTTABGTF4GNVTZTZPMX3DG3R&marketplace=FLIPKART&q=tablet+5g&store=tyy%2Fhry%2Fadj&srno=s_1_3&otracker=search&otracker1=search&fm=Search&iid=e72cac49-960c-4269-9519-c9f0fec58e27.TABGTF4GNVTZTZPM.SEARCH&ppt=sp&ppn=sp&ssid=qpac2hj2000000001753646770376&qH=6a4bdb0f580c0479','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+      <div class="product-card">
+        <img src="assets/Tv.webp" />
+        <p>Television</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/lg-ai-tv-ua8200-139-cm-55-inch-ultra-hd-4k-led-smart-webos-2025-alpha7-processor-4k-gen8-super-upscaling-picture-pro-expression-enhancer-new-magic-remote-compatible-search-ms-copilot-sound-9-1-2-ch-dolby-atmos-chromecast-built-in/p/itm383c359293f5b?pid=TVSHCAYXEGC76H9F&lid=LSTTVSHCAYXEGC76H9FFYRNGR&marketplace=FLIPKART&q=spanio+tv&store=ckf%2Fczl&srno=s_1_1&otracker=search&otracker1=search&fm=Search&iid=en_ZSmhJx5UB-v0dxmAAL4cVuflPHYTQr6apsQ3xmkUA5wzatNbnLXnJ91UWE4376KMrIX7Z017BB5it2vhIzHMOfUFjCTyOHoHZs-Z5_PS_w0%3D&ppt=sp&ppn=sp&ssid=a7n6f6ise80000001753646798601&qH=7a3639c8fc5730b3','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+      <div class="product-card">
+        <img src="assets/Washing machine.webp" />
+        <p>Washing-Machine</p>
+        <button
+          onclick="window.open('https://www.flipkart.com/bosch-10-kg-fully-automatic-front-load-washing-machine-in-built-heater-silver/p/itme92ad7be9cbbb?pid=WMNHFCZPEKZZZ7HW&lid=LSTWMNHFCZPEKZZZ7HW4FW9MF&marketplace=FLIPKART&q=wm&store=j9e%2Fabm%2F8qx&srno=s_1_6&otracker=search&otracker1=search&fm=Search&iid=6ff99a06-3266-4aa0-b13c-97ac8432b0b1.WMNHFCZPEKZZZ7HW.SEARCH&ppt=sp&ppn=sp&ssid=htd247p4ao0000001753646835214&qH=958142e7545cb122','_blank')"
+        >
+          Buy now
+        </button>
+      </div>
+    </div>
+
+    <!-- ✅ JavaScript -->
+    <script>
+      function filterProducts() {
+        const searchValue = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+        const products = document.querySelectorAll(".product-card");
+
+        products.forEach((product) => {
+          const productName = product
+            .querySelector("p")
+            .innerText.toLowerCase();
+          product.style.display = productName.includes(searchValue)
+            ? ""
+            : "none";
+        });
+      }
+
+      // Live search
+      document
+        .getElementById("searchInput")
+        .addEventListener("keyup", filterProducts);
+
+      // ✅ Voice search
+      function startVoiceSearch() {
+        if (!("webkitSpeechRecognition" in window)) {
+          alert("Voice search is not supported in this browser.");
+          return;
+        }
+        const recognition = new webkitSpeechRecognition();
+        recognition.lang = "en-US";
+        recognition.start();
+
+        recognition.onresult = function (event) {
+          const transcript = event.results[0][0].transcript;
+          document.getElementById("searchInput").value = transcript;
+          filterProducts();
+        };
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact us</title>
+    <link rel="stylesheet" href="css/Siva.css"/>
+    <link rel="icon" href="assets/Contact.jpg"/>
+  </head>
+  <body>
+    <!Heading>
+    <div id="main-content">
+      <nav class="Heading">
+        <h1 class="h1">Nostra</h1>
+        <div class="Heading1">
+          <p class="Heading2">
+            <a onclick="window.open('index.html','_blank')">Home</a>
+          </p>
+          <p class="Heading2">
+            <a onclick="window.open('index1.html','_blank')">Collection</a>
+          </p>
+          <p class="Heading2">
+            <a onclick="window.open('index2.html','_blank')">Contact Us</a>
+          </p>
+          <p class="Heading2">
+            <a onclick="window.open('index4.html','_blank')">About</a>
+          </p>
+          <p class="Heading2">
+            <a onclick="window.open('index3.html','_blank')">Login</a>
+          </p>
+        </div>
+      </nav>
+    </div>
+
+    <!line2>
+    <form class="contact" id="contact-form">
+      <h2 class="text1">Contact Us</h2>
+      <p class="text2">Name:</p>
+      <input class="text3" name="name" maxlength="120" autocomplete="name" required />
+      <p class="text4">Email:</p>
+      <input class="text3" type="email" name="email" maxlength="320" autocomplete="email" required />
+      <p class="text6">Message:</p>
+      <textarea class="text7" name="message" maxlength="5000" required></textarea>
+      <button class="button4" type="submit">Submit</button>
+    </form>
+
+    <div class="finish">
+      <nav class="finish2">
+        <h1>Nostra</h1>
+        <p>Nostra is an online shopping platform to shop for all the products that are avalible in internet.</p>
+        <h2>🅾ⓕ𝕏</h2>
+        <h3 onclick="window.open('index.html')">@2025 Nostra.com</h3>
+    </nav>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/app.js"></script>
+</div>
+<style>body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #fff;
+}
+
+header {
+  background: white;
+  padding: 20px 40px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+}
+
+/* ✅ Fixed Heading Nav */
+.Heading {
+  background-color: whitesmoke;
+  color: black;
+  height: 50px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: rgba(0, 0, 0, 0.07) 0px 1px 2px, rgba(0, 0, 0, 0.07) 0px 2px 4px,
+    rgba(0, 0, 0, 0.07) 0px 4px 8px;
+}
+
+.h1 {
+  margin-left: 20px;
+  margin: 50px;
+  color: black;
+}
+
+.Heading2 {
+  display: inline;
+  margin-right: 25px;
+  color: black;
+}
+
+.Heading2:hover {
+  cursor: pointer;
+  color: coral;
+}
+
+.finish {
+  width: 100%;
+  height: 150px;
+  background-color: rgb(0, 4, 20);
+  color: white;
+  margin-top: 30px;
+}
+
+.finish2 {
+  margin-left: 30px;
+}
+</style>
+</body>
+</html>
